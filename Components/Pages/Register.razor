@@ -1,0 +1,62 @@
+@page "/register"
+@inject AuthenticationService Auth
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="authWrap">
+    <div class="card">
+        <div class="icon">📝</div>
+        <h1>Start Your Journal</h1>
+        <p class="sub">Secure your thoughts with a PIN.</p>
+
+        <label class="lbl">Username</label>
+        <input class="inp" placeholder="Choose a username" @bind="_username" @bind:event="oninput" />
+
+        <label class="lbl">4-digit PIN</label>
+        <input class="inp" placeholder="••••" maxlength="4" type="password" @bind="_pin" @bind:event="oninput" />
+
+        <label class="lbl">Confirm PIN</label>
+        <input class="inp" placeholder="••••" maxlength="4" type="password" @bind="_confirm" @bind:event="oninput" />
+
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <div class="error">@_error</div>
+        }
+
+        <button class="btn" type="button" @onclick="HandleRegister">Register</button>
+
+
+        <div class="footer">
+            <span>Already have an account?</span>
+            <a class="link" href="/login">Login</a>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _username = "";
+    private string _pin = "";
+    private string _confirm = "";
+    private string _error = "";
+
+    protected override void OnInitialized()
+    {
+        Theme.SetTitle("Register");
+    }
+
+    private async Task HandleRegister()
+
+    {
+        _error = "";
+
+        var result = await Auth.RegisterAsync(_username, _pin, _confirm);
+        if (!result.Success)
+        {
+            _error = result.Message;
+            return;
+        }
+
+        // after registering, go to login
+        Nav.NavigateTo("/login");
+    }
+}

@@ -1,0 +1,45 @@
+﻿@using JournalApp_One.Components.Layout
+@inject AuthenticationService Auth
+@inject NavigationManager Nav
+
+<Router AppAssembly="@typeof(MauiProgram).Assembly">
+    <Found Context="routeData">
+        <AuthGate RouteData="routeData" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <div style="padding:16px;">
+                <h3>Page not found</h3>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>
+
+@code {
+    private RenderFragment AuthGate(RouteData routeData) => builder =>
+    {
+        var path = "/" + Nav.ToBaseRelativePath(Nav.Uri);
+        var isAuthPage =
+            path.StartsWith("/login", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("/register", StringComparison.OrdinalIgnoreCase);
+
+        // Not logged in -> force Login
+        if (!Auth.IsAuthenticated && !isAuthPage)
+        {
+            Nav.NavigateTo("/login", forceLoad: false);
+            return;
+        }
+
+        // Logged in -> prevent going back to auth pages
+        if (Auth.IsAuthenticated && isAuthPage)
+        {
+            Nav.NavigateTo("/journal", forceLoad: false);
+            return;
+        }
+
+        builder.OpenComponent<RouteView>(0);
+        builder.AddAttribute(1, "RouteData", routeData);
+        builder.AddAttribute(2, "DefaultLayout", typeof(MainLayout));
+        builder.CloseComponent();
+    };
+}

@@ -1,0 +1,26 @@
+
+.page{ max-width:1000px; }
+.header{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px; }
+h1{ margin:0; font-size:26px; }
+p{ margin:6px 0 0 0; color:var(--muted); }
+
+.primaryBtn{
+    padding:10px 14px; border-radius:12px; border:1px solid rgba(47,124,246,.25);
+    background:var(--blue); color:white; cursor:pointer; font-weight:700;
+}
+
+.card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:rgba(255,255,255,.03);
+    padding:16px;
+}
+
+h3{ margin:0 0 12px 0; }
+.list{ display:flex; flex-direction:column; gap:10px; }
+.item{
+    padding:14px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+}

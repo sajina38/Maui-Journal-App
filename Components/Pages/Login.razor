@@ -1,0 +1,67 @@
+@page "/login"
+@inject AuthenticationService Auth
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="authWrap">
+    <div class="card">
+        <div class="icon">🔒</div>
+        <h1>Daily Journal</h1>
+        <p class="sub">Welcome back. Please enter your PIN.</p>
+
+        <label class="lbl">PIN</label>
+        <div class="inputRow">
+            <input class="inp" placeholder="Enter your PIN" maxlength="4"
+                   type="@(_showPin ? "text" : "password")"
+                   @bind="_pin" @bind:event="oninput" />
+            <button class="eye" type="button" @onclick="() => _showPin = !_showPin">
+                @_eyeText
+            </button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <div class="error">@_error</div>
+        }
+
+        <button class="btn" type="button" @onclick="Unlock">🔓 Unlock</button>
+
+        <a class="small" href="javascript:void(0)">Forgot PIN?</a>
+
+        <div class="footer">
+            <span>Don't have an account?</span>
+            <a class="link" href="/register">Register here</a>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _pin = "";
+    private bool _showPin = false;
+    private string _error = "";
+
+    private string _eyeText => _showPin ? "Hide" : "Show";
+
+    protected override void OnInitialized()
+    {
+        Theme.SetTitle("Login");
+    }
+
+    private async Task Unlock()
+    {
+        _error = "";
+
+        // NOTE: your AuthService expects username + pin.
+        // If you want PIN-only login, we can modify AuthService later.
+        // For now: use a default username "default".
+        var result = await Auth.LoginAsync("default", _pin);
+
+        if (!result.Success)
+        {
+            _error = result.Message;
+            return;
+        }
+
+        Nav.NavigateTo("/journal");
+    }
+}

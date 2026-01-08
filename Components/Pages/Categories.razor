@@ -1,0 +1,25 @@
+@page "/categories"
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="page">
+    <header class="header">
+        <div>
+            <h1>Categories</h1>
+            <p>Manage and organize your journal entries.</p>
+        </div>
+        <button class="primaryBtn" @onclick="@(() => Nav.NavigateTo("/categories/new"))">＋ Add New Category</button>
+
+    </header>
+
+    <div class="grid">
+        <div class="cat">👤 Personal</div>
+        <div class="cat">💼 Work</div>
+        <div class="cat">💡 Ideas</div>
+        <div class="cat">❤️ Health</div>
+    </div>
+</div>
+
+@code{
+    protected override void OnInitialized() => Theme.SetTitle("Categories");
+}

@@ -1,0 +1,104 @@
+@page "/calendar"
+
+<div class="calPage">
+    <header class="calHeader">
+        <div>
+            <h1 class="calTitle">Calendar</h1>
+            <p class="calSub">Browse entries by date</p>
+        </div>
+        <div class="calHeaderActions">
+            <button class="ghostBtn" type="button">Jump to date</button>
+            <button class="ghostBtn" type="button">Today</button>
+        </div>
+    </header>
+
+    <div class="calGrid">
+        <!-- Left: calendar -->
+        <section class="panel">
+            <div class="panelTop">
+                <h2 class="month">October 2023</h2>
+                <div class="navBtns">
+                    <button class="ghostBtn" type="button" aria-label="Previous month">‹</button>
+                    <button class="ghostBtn" type="button" aria-label="Next month">›</button>
+                </div>
+            </div>
+
+            <div class="dow">
+                <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+            </div>
+
+            <div class="days">
+                @foreach (var d in DaysGrid())
+                {
+                    <button class="day @(d.IsCurrent ? "dayActive" : "")" type="button">
+                        <div class="dayNum">@d.Label</div>
+                        <div class="dotRow">
+                            @if (d.HasEntry)
+                            {
+                                <span class="dot"></span>
+                            }
+                        </div>
+                    </button>
+                }
+            </div>
+        </section>
+
+        <!-- Right: selected day entry preview -->
+        <aside class="panel preview">
+            <div class="previewTop">
+                <div>
+                    <div class="previewDay">Thursday, Oct 5th</div>
+                    <div class="previewYear">2023</div>
+                </div>
+                <div class="moodIcons" aria-hidden="true">
+                    <span>🙂</span>
+                    <span>☁️</span>
+                </div>
+            </div>
+
+            <div class="entryCard">
+                <h3>Reflecting on the week</h3>
+                <p>
+                    This is a preview area. Later we will load the selected date’s journal entry here.
+                    For now, it stays as UI only.
+                </p>
+
+                <div class="meta">
+                    <span>Saved at 8:42 PM</span>
+                    <span>•</span>
+                    <span>240 words</span>
+                </div>
+            </div>
+
+            <button class="primaryBtn openBtn" type="button" disabled>
+                Open Entry
+            </button>
+        </aside>
+    </div>
+</div>
+
+@code {
+    private record DayCell(string Label, bool IsCurrent, bool HasEntry);
+
+    private IEnumerable<DayCell> DaysGrid()
+    {
+        // UI-only grid (not real calendar yet).
+        // We mark Oct 5 as selected/current and some random dots to match the screenshot vibe.
+        var labels = new List<string>
+        {
+            "","", "1","2","3","4","5",
+            "6","7","8","9","10","11","12",
+            "13","14","15","16","17","18","19",
+            "20","21","22","23","24","25","26",
+            "27","28","29","30","31","",""
+        };
+
+        for (int i = 0; i < labels.Count; i++)
+        {
+            var lab = labels[i];
+            var hasEntry = lab is "3" or "5" or "12" or "19" or "24" or "30";
+            var isCurrent = lab == "5";
+            yield return new DayCell(lab, isCurrent, hasEntry);
+        }
+    }
+}

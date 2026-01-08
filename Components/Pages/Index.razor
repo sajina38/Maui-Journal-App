@@ -1,0 +1,9 @@
+@page "/"
+@inject NavigationManager Nav
+
+<p style="padding:16px;">Loading...</p>
+
+@code {
+    protected override void OnInitialized()
+        => Nav.NavigateTo("/login", forceLoad: false);
+}

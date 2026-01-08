@@ -1,0 +1,37 @@
+.page{ max-width:800px; }
+.header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+
+.card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:rgba(255,255,255,.03);
+    padding:16px;
+    display:flex;
+    gap:12px;
+    align-items:flex-end;
+}
+
+label{ color:var(--muted); font-size:12px; display:block; margin-bottom:6px; }
+.inp{
+    flex:1;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    color:var(--text);
+    padding:10px 12px;
+    outline:none;
+}
+
+.primaryBtn{
+    padding:10px 14px; border-radius:12px; border:1px solid rgba(47,124,246,.25);
+    background:var(--blue); color:white; cursor:pointer; font-weight:700;
+}
+
+.ghostBtn{
+    padding:8px 12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    color:var(--text);
+    cursor:pointer;
+}

@@ -1,0 +1,32 @@
+@page "/journal"
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="page">
+    <header class="header">
+        <div>
+            <h1 class="title">Journal</h1>
+            <p class="subtitle">Capture your thoughts, feelings, and memories.</p>
+        </div>
+        <button class="primaryBtn" @onclick="CreateNew">＋ New Entry</button>
+    </header>
+
+    <div class="empty">
+        <div class="emptyIcon">📝</div>
+        <h2>No entries yet</h2>
+        <p>Create your first journal entry to start tracking your moods, tags, and reflections.</p>
+        <button class="primaryBtn" @onclick="CreateNew">＋ New Entry</button>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Theme.SetTitle("Journal");
+    }
+
+    private void CreateNew()
+    {
+        Nav.NavigateTo("/journal/new");
+    }
+}

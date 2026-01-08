@@ -1,0 +1,65 @@
+@page "/journal/new"
+@page "/journal/{Id:int}"
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="page">
+    <header class="header">
+        <div>
+            <h1 class="title">@(_isNew ? "New Entry" : $"Entry #{Id}")</h1>
+            <p class="subtitle">Write your thoughts and save when ready.</p>
+        </div>
+        <div class="actions">
+            <button class="ghostBtn" @onclick="Back">Back</button>
+            <button class="primaryBtn" @onclick="Save">Save</button>
+        </div>
+    </header>
+
+    <div class="form">
+        <label>Title</label>
+        <input class="inp" placeholder="e.g., A productive day" @bind="_title" />
+
+        <label>Content</label>
+        <textarea class="txt" rows="10" placeholder="Write here..." @bind="_content"></textarea>
+
+        <div class="row">
+            <div class="col">
+                <label>Primary Mood</label>
+                <select class="inp">
+                    <option>Happy</option>
+                    <option>Calm</option>
+                    <option>Sad</option>
+                </select>
+            </div>
+            <div class="col">
+                <label>Category</label>
+                <select class="inp">
+                    <option>Personal</option>
+                    <option>Work</option>
+                    <option>Health</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private bool _isNew => !Id.HasValue;
+    private string _title = "";
+    private string _content = "";
+
+    protected override void OnInitialized()
+    {
+        Theme.SetTitle("Entry");
+    }
+
+    private void Back() => Nav.NavigateTo("/journal");
+
+    private void Save()
+    {
+        // UI-only for now.
+        Nav.NavigateTo("/journal");
+    }
+}

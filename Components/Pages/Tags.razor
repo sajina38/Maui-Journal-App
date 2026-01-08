@@ -1,0 +1,27 @@
+@page "/tags"
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="page">
+    <header class="header">
+        <div>
+            <h1>Manage Metadata</h1>
+            <p>Organize your tags for better journaling.</p>
+        </div>
+        <button class="primaryBtn" @onclick="@(() => Nav.NavigateTo("/tags/new"))">＋ Add New Tag</button>
+
+    </header>
+
+    <div class="card">
+        <h3>Existing Tags</h3>
+        <div class="list">
+            <div class="item">Work Projects</div>
+            <div class="item">Personal Growth</div>
+            <div class="item">Travel</div>
+        </div>
+    </div>
+</div>
+
+@code{
+    protected override void OnInitialized() => Theme.SetTitle("Tags");
+}

@@ -1,0 +1,23 @@
+@page "/categories/new"
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="page">
+    <header class="header">
+        <h1>Add New Category</h1>
+        <button class="ghostBtn" @onclick="@(() => Nav.NavigateTo("/categories"))">Back</button>
+
+    </header>
+
+    <div class="card">
+        <label>Category name</label>
+        <input class="inp" placeholder="e.g., Work, Personal, Health" @bind="_name" />
+        <button class="primaryBtn" @onclick="Save">＋ Add</button>
+    </div>
+</div>
+
+@code {
+    private string _name = "";
+    protected override void OnInitialized() => Theme.SetTitle("Add Category");
+    private void Save() => Nav.NavigateTo("/categories");
+}

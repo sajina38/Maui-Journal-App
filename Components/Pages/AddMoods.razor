@@ -1,0 +1,23 @@
+@page "/moods/new"
+@inject NavigationManager Nav
+@inject ThemeService Theme
+
+<div class="page">
+    <header class="header">
+        <h1>Add New Mood</h1>
+        <button class="ghostBtn" @onclick="@(() => Nav.NavigateTo("/moods"))">Back</button>
+
+    </header>
+
+    <div class="card">
+        <label>Mood name</label>
+        <input class="inp" placeholder="e.g., Motivated, Relaxed" @bind="_name" />
+        <button class="primaryBtn" @onclick="Save">＋ Add</button>
+    </div>
+</div>
+
+@code {
+    private string _name = "";
+    protected override void OnInitialized() => Theme.SetTitle("Add Mood");
+    private void Save() => Nav.NavigateTo("/moods");
+}
